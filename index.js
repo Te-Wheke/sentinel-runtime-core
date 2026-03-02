@@ -3,9 +3,9 @@ const bus = require("./eventBus");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const { startSpeechPipeline } = require("../speech/pipeline/speechPipeline");
-const { startMediaPipeline } = require("../speech/pipeline/mediaPipeline");
-const { WhisperSTT } = require("../speech/stt/whisperStt");
+const { startSpeechPipeline } = require("./speech/pipeline/speechPipeline");
+const { startMediaPipeline } = require("./speech/pipeline/mediaPipeline");
+const { WhisperSTT } = require("./speech/stt/whisperStt");
 
 const runtime = new Runtime({
   model: "black-sentinel-dan",
@@ -264,12 +264,12 @@ async function main() {
       console.log(`
 Usage:
 
-  node src/index.js run
-  node src/index.js history
-  node src/index.js view <executionId>
-  node src/index.js replay <executionId>
-  node src/index.js reset
-  node src/index.js speech
+  node sentinel-runtime-core/index.js run
+  node sentinel-runtime-core/index.js history
+  node sentinel-runtime-core/index.js view <executionId>
+  node sentinel-runtime-core/index.js replay <executionId>
+  node sentinel-runtime-core/index.js reset
+  node sentinel-runtime-core/index.js speech
       `);
   }
 }
