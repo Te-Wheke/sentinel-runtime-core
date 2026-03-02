@@ -5,7 +5,13 @@ const tts = require("../tts/ttsAdapter");
 bus.on("speech.response", async (msg) => {
   try {
     if (!msg?.text) return;
-    await tts.speak(msg.text, msg.voice, { interruptible: !!msg.interruptible });
+    await tts.speak(msg.text, msg.voice, {
+      interruptible: !!msg.interruptible,
+      executionId: msg.executionId || null,
+      source: msg.source || null,
+      sessionId: msg.sessionId || null,
+      utteranceId: msg.utteranceId || null
+    });
   } catch (e) {
     // Optional: add a listener for "log.error" if you want it visible
     bus.emit("log.error", { scope: "speechPipeline.tts", error: String(e) });
